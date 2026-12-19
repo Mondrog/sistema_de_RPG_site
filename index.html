@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<title>Sistema de RPG</title>
+  <script type="module" crossorigin src="/sistema_de_RPG_site/assets/index-CT22YfBS.js"></script>
+  <link rel="stylesheet" crossorigin href="/sistema_de_RPG_site/assets/index-BSkpoJtn.css">
+</head>
+<body>
+<main id="app">
+  <section id="title-screen" class="panel" aria-labelledby="game-title">
+    <p class="kicker">RPG por turnos · D20</p>
+    <h1 id="game-title">Sistema de RPG</h1>
+    <p id="server-status" class="status" role="status"></p>
+    <div id="login-actions" class="actions">
+      <button id="google-login" class="btn primary" type="button">Entrar com Google</button>
+      <form id="email-form" class="email-form">
+        <label for="email-input">Ou entre com seu e-mail</label>
+        <div class="row">
+          <input id="email-input" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+          <button class="btn" type="submit">Enviar link</button>
+        </div>
+      </form>
+      <p id="login-message" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
+    <header class="lobby-head">
+      <div>
+        <p class="kicker">Bem-vindo</p>
+        <h2 id="lobby-title"></h2>
+      </div>
+      <button id="logout" class="btn" type="button">Sair</button>
+    </header>
+    <article class="world" aria-labelledby="world-name">
+      <div class="world-head">
+        <h3 id="world-name">Mundo</h3>
+        <span id="world-state" class="badge"></span>
+      </div>
+      <p id="online-count" class="count"></p>
+      <ul id="online-list" class="players"></ul>
+    </article>
+  </section>
+</main>
+</body>
+</html>
