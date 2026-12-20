@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161c">
 <title>Sistema de RPG</title>
-  <script type="module" crossorigin src="/sistema_de_RPG_site/assets/index-CT22YfBS.js"></script>
-  <link rel="stylesheet" crossorigin href="/sistema_de_RPG_site/assets/index-BSkpoJtn.css">
+  <script type="module" crossorigin src="/sistema_de_RPG_site/assets/index-kSncL4Dk.js"></script>
+  <link rel="stylesheet" crossorigin href="/sistema_de_RPG_site/assets/index-DJa8XVah.css">
 </head>
 <body>
 <main id="app">
@@ -14,6 +14,7 @@
     <p class="kicker">RPG por turnos · D20</p>
     <h1 id="game-title">Sistema de RPG</h1>
     <p id="server-status" class="status" role="status"></p>
+    <p id="invite-note" class="note" hidden>Você recebeu um convite. Entre com a conta Google do e-mail convidado.</p>
     <div id="login-actions" class="actions">
       <button id="google-login" class="btn primary" type="button">Entrar com Google</button>
       <form id="email-form" class="email-form">
@@ -25,6 +26,13 @@
       </form>
       <p id="login-message" class="status" role="status"></p>
     </div>
+  </section>
+
+  <section id="gate-screen" class="panel" aria-labelledby="gate-title" hidden>
+    <p class="kicker">Acesso</p>
+    <h2 id="gate-title">Acesso só com convite</h2>
+    <p id="gate-message" class="gate-text" role="status"></p>
+    <button id="gate-logout" class="btn" type="button">Sair e entrar com outra conta</button>
   </section>
 
   <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
@@ -42,6 +50,36 @@
       </div>
       <p id="online-count" class="count"></p>
       <ul id="online-list" class="players"></ul>
+    </article>
+
+    <article id="master-panel" class="master" aria-labelledby="master-title" hidden>
+      <h3 id="master-title">Painel do mestre</h3>
+      <form id="invite-form" class="invite-form">
+        <label for="invite-email">E-mail Google do jogador</label>
+        <input id="invite-email" type="email" autocomplete="off" required placeholder="jogador@gmail.com">
+        <label for="invite-name">Nome (opcional)</label>
+        <input id="invite-name" type="text" maxlength="80" autocomplete="off" placeholder="Nome do jogador">
+        <label for="invite-days">O convite vale por</label>
+        <select id="invite-days">
+          <option value="1">1 dia</option>
+          <option value="3">3 dias</option>
+          <option value="7" selected>7 dias</option>
+          <option value="14">14 dias</option>
+          <option value="30">30 dias</option>
+        </select>
+        <button class="btn primary" type="submit">Gerar convite</button>
+      </form>
+      <p id="invite-message" class="status" role="status"></p>
+      <div id="invite-result" class="invite-result" hidden>
+        <label for="invite-link">Link do convite. Envie só para essa pessoa.</label>
+        <input id="invite-link" type="text" readonly>
+        <div class="row">
+          <button id="invite-copy" class="btn" type="button">Copiar link</button>
+          <button id="invite-share" class="btn" type="button" hidden>Enviar</button>
+        </div>
+      </div>
+      <h4 class="list-title">Jogadores</h4>
+      <ul id="player-list" class="player-list"></ul>
     </article>
   </section>
 </main>
