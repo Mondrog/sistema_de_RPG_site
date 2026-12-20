@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161c">
 <title>Sistema de RPG</title>
-  <script type="module" crossorigin src="/sistema_de_RPG_site/assets/index-kSncL4Dk.js"></script>
-  <link rel="stylesheet" crossorigin href="/sistema_de_RPG_site/assets/index-DJa8XVah.css">
+  <script type="module" crossorigin src="/sistema_de_RPG_site/assets/index-DPYXhq7n.js"></script>
+  <link rel="stylesheet" crossorigin href="/sistema_de_RPG_site/assets/index-CRn_WIt4.css">
 </head>
 <body>
 <main id="app">
@@ -35,6 +35,26 @@
     <button id="gate-logout" class="btn" type="button">Sair e entrar com outra conta</button>
   </section>
 
+  <section id="char-screen" class="panel" aria-labelledby="char-title" hidden>
+    <p class="kicker">Seu personagem</p>
+    <h2 id="char-title">Crie seu personagem</h2>
+    <form id="char-form" class="char-form">
+      <label for="char-name">Nome</label>
+      <input id="char-name" type="text" maxlength="20" autocomplete="off" required placeholder="Nome do personagem">
+      <label for="char-race">Raça</label>
+      <select id="char-race" required></select>
+      <label for="char-class">Classe</label>
+      <select id="char-class" required></select>
+      <label for="char-look">Visual na floresta</label>
+      <select id="char-look" required></select>
+      <p id="char-message" class="status" role="status"></p>
+      <div class="row">
+        <button class="btn primary" type="submit">Salvar personagem</button>
+        <button id="char-cancel" class="btn" type="button" hidden>Voltar</button>
+      </div>
+    </form>
+  </section>
+
   <section id="lobby-screen" class="panel" aria-labelledby="lobby-title" hidden>
     <header class="lobby-head">
       <div>
@@ -43,6 +63,15 @@
       </div>
       <button id="logout" class="btn" type="button">Sair</button>
     </header>
+    <article class="hero-card" aria-labelledby="hero-name">
+      <div>
+        <h3 id="hero-name"></h3>
+        <p id="hero-desc" class="count"></p>
+      </div>
+      <button id="hero-edit" class="btn" type="button">Mudar</button>
+    </article>
+    <button id="play" class="btn primary play" type="button">Entrar na floresta</button>
+    <p id="play-message" class="status" role="status"></p>
     <article class="world" aria-labelledby="world-name">
       <div class="world-head">
         <h3 id="world-name">Mundo</h3>
@@ -83,5 +112,9 @@
     </article>
   </section>
 </main>
+<div id="game-layer" hidden>
+  <iframe id="game-frame" title="Jogo: floresta do tutorial" sandbox="allow-scripts"></iframe>
+  <button id="game-exit" class="btn exit" type="button">Sair da floresta</button>
+</div>
 </body>
 </html>
